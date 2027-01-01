@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student e-Portfolio for Mobile Application Programming by Nur Hannan Ammar Binti Marhalim.">
+  <title>Nur Hannan Ammar | Mobile Programming e-Portfolio</title>
+  <style>
+    :root {
+      --bg: #f5f3ff;
+      --surface: #ffffff;
+      --surface-soft: #eee9ff;
+      --ink: #211a35;
+      --muted: #716b80;
+      --primary: #743bff;
+      --primary-dark: #5122c9;
+      --accent: #b99aff;
+      --green: #8bff68;
+      --line: #e5def5;
+      --shadow: 0 14px 35px rgba(45, 25, 90, .09);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink); background: var(--bg); line-height: 1.65;
+    }
+    a { color: inherit; }
+    .nav {
+      position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; padding: 14px max(5vw, 20px); background: rgba(255,255,255,.92);
+      backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
+    }
+    .brand { font-weight: 850; letter-spacing: -.04em; color: var(--primary-dark); white-space: nowrap; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 18px; justify-content: flex-end; }
+    .nav-links a { text-decoration: none; font-size: .9rem; color: var(--muted); font-weight: 650; }
+    .nav-links a:hover { color: var(--primary); }
+    .container { width: min(1100px, 90%); margin: auto; }
+    .hero { padding: 88px 0 72px; }
+    .hero-panel {
+      position: relative; overflow: hidden; padding: clamp(30px, 6vw, 70px); border-radius: 32px;
+      color: white; background: linear-gradient(135deg, #24143f, #5122c9 62%, #8757ff); box-shadow: var(--shadow);
+    }
+    .hero-panel::after {
+      content: ""; position: absolute; width: 330px; height: 330px; border-radius: 50%;
+      right: -90px; top: -130px; background: rgba(185,154,255,.22);
+    }
+    .eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 800; color: var(--accent); }
+    h1 { max-width: 760px; margin: 14px 0; font-size: clamp(2.4rem, 6vw, 4.7rem); line-height: 1.06; letter-spacing: -.055em; }
+    .hero p { max-width: 680px; color: #eee7ff; font-size: 1.08rem; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .pill { border: 1px solid rgba(255,255,255,.28); border-radius: 999px; padding: 7px 13px; font-size: .85rem; color: white; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 18px;
+      padding: 11px 17px; border-radius: 999px; background: var(--green); color: #1d2630;
+      text-decoration: none; font-weight: 800; font-size: .9rem;
+    }
+    section { padding: 42px 0; }
+    .section-heading { margin-bottom: 24px; }
+    .section-heading .eyebrow { color: var(--primary); }
+    h2 { margin: 5px 0; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.04em; }
+    .section-intro { max-width: 720px; color: var(--muted); margin: 8px 0 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow);
+    }
+    .card h3 { margin: 6px 0 8px; font-size: 1.25rem; }
+    .tag { display: inline-block; padding: 5px 10px; border-radius: 999px; background: var(--surface-soft); color: var(--primary-dark); font-size: .76rem; font-weight: 800; }
+    .card p { color: var(--muted); }
+    .video-wrap {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; margin: 16px 0;
+      border-radius: 15px; background: #211a35; display: grid; place-items: center; color: #ded3ff;
+      text-align: center; padding: 18px;
+    }
+    .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .reflection { padding: 14px 16px; border-left: 3px solid var(--primary); background: #f8f6ff; border-radius: 0 12px 12px 0; }
+    .reflection strong { color: var(--primary-dark); }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .link-button { display: inline-block; padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-weight: 750; font-size: .85rem; color: var(--primary-dark); }
+    .link-button:hover { background: var(--surface-soft); }
+
+    .screenshot-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+    .screenshot-gallery figure {
+      margin: 0; padding: 10px; border: 1px solid var(--line);
+      border-radius: 16px; background: var(--surface-soft);
+    }
+    .screenshot-gallery img {
+      display: block; width: 100%; max-height: 440px; object-fit: contain;
+      border-radius: 10px; background: #17131f;
+    }
+    .screenshot-gallery figcaption {
+      padding: 9px 3px 2px; color: var(--primary-dark);
+      font-size: .88rem; font-weight: 750;
+    }
+    @media (max-width: 520px) {
+      .screenshot-gallery { grid-template-columns: 1fr; }
+    }
+
+    .sdg-box { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; }
+    .sdg-number { display: grid; place-items: center; width: 88px; height: 88px; border-radius: 22px; background: var(--primary); color: white; font-size: 2rem; font-weight: 900; }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px; font-weight: 700; font-size: .9rem; }
+    .resource-list { padding-left: 20px; color: var(--muted); }
+    footer { margin-top: 55px; padding: 30px 5vw; text-align: center; background: #211a35; color: #eee7ff; }
+    footer p { margin: 4px; }
+    .small-note { font-size: .83rem; color: var(--muted); }
+    @media (max-width: 720px) {
+      .nav { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .nav-links { justify-content: flex-start; gap: 8px 14px; }
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding: 35px 0; }
+      .sdg-box { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="#home" style="text-decoration:none">HANNAN. / PORTFOLIO</a>
+    <div class="nav-links">
+      <a href="#home">Home</a><a href="#labs">Labs</a><a href="#projects">Projects</a>
+      <a href="#reflection">Reflection</a><a href="#skills">Skills</a><a href="#resources">Resources</a>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero container" id="home">
+      <div class="hero-panel">
+        <div class="eyebrow">Mobile Application Programming · Student e-Portfolio</div>
+        <h1>Learning to build, one app at a time.</h1>
+        <p>Hello! I am <strong>Nur Hannan Ammar Binti Marhalim</strong>, a Computer Science student. This portfolio presents my learning journey through mobile application labs and projects, from interface design to building Android application features.</p>
+        <div class="hero-meta">
+          <span class="pill">Matric: A210952</span>
+          <span class="pill">Bachelor of Computer Science (Honours)</span>
+          <span class="pill">Instructor: Dr Norizal</span>
+        </div>
+        <a class="button" href="#projects">Explore my projects <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <section class="container" id="sdg">
+      <div class="section-heading"><div class="eyebrow">Purpose</div><h2>UN Sustainable Development Goal</h2></div>
+      <div class="card sdg-box">
+        <div class="sdg-number" aria-label="Goal 4">4</div>
+        <div>
+          <h3>SDG 4: Quality Education</h3>
+          <p>Quality education matters because everyone should have opportunities to learn and develop useful skills. Through Maths Quest, I aim to make mathematics practice more accessible and engaging for students.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="labs">
+      <div class="section-heading"><div class="eyebrow">Practical learning</div><h2>Laboratory Works</h2>
+        <p class="section-intro">These labs document the skills I developed throughout the Mobile Application Programming course.</p>
+      </div>
+      <div class="grid">
+<article class="card">
+          <span class="tag">Lab 1 · UI</span><h3>User Interface</h3>
+          <p>Used Korean Quest to practise this topic.</p>
+          <div class="screenshot-gallery">
+            <figure><img src="images/project1-korean-home.webp" alt="Korean Quest home screen showing the daily goal and learning units"><figcaption>Figure 1: Korean Quest Home Screen</figcaption></figure>
+          </div>
+          <div class="video-wrap">
+  <iframe
+    src="https://www.youtube.com/embed/7EtHewvYEeY"
+    title="Lab 1 - User Interface"
+    allowfullscreen>
+  </iframe>
+</div>
+          <div class="reflection"><strong>Reflection</strong><br>Korean Quest was the application I used during the early laboratory exercises. I practised arranging the home screen, learning goal and lesson cards so that the main information was easy to follow.</div>
+          <p class="small-note">Video link: <strong>https://youtu.be/7EtHewvYEeY?si=X5veaVnX5g-hKo-U</strong></p>
+        </article>
+<article class="card">
+          <span class="tag">Lab 2 · Interaction</span><h3>Application Interaction</h3>
+          <p>Used Korean Quest to practise this topic.</p>
+          <div class="screenshot-gallery">
+            <figure><img src="images/project1-korean-quiz.webp" alt="Korean Quest recap quiz with multiple-choice questions"><figcaption>Figure 1: Korean Quest Quiz Screen</figcaption></figure>
+          </div>
+          <div class="video-wrap">
+  <iframe src="https://www.youtube.com/embed/Au2E6z0ze2Q"
+    title="Lab 2 Video" allowfullscreen>
+  </iframe>
+</div>
+          <div class="reflection"><strong>Reflection</strong><br>I explored how the learner interacts with the lesson and quiz content. The quiz screen shows the question and answer choices, allowing the user to respond through the interface.</div>
+          <p class="small-note">Video link: <strong>https://youtube.com/shorts/Au2E6z0ze2Q</strong></p>
+        </article>
+<article class="card">
+          <span class="tag">Lab 3 · Material Design</span><h3>Material Design</h3>
+          <p>Used Korean Quest to practise this topic.</p>
+          <div class="screenshot-gallery">
+            <figure><img src="images/project1-korean-rewards.webp" alt="Korean Quest rewards screen using consistent cards and colours"><figcaption>Figure 1: Korean Quest Rewards Screen</figcaption></figure>
+          </div>
+          <div class="video-wrap">
+  <iframe src="https://www.youtube.com/embed/we7ZYHYXOX8"
+    title="Lab 3 Video" allowfullscreen>
+  </iframe>
+</div>
+          <div class="reflection"><strong>Reflection</strong><br>I continued refining the Korean Quest interface using a consistent colour palette, cards, buttons and text hierarchy. This helped me understand how visual styling can make related screens feel consistent.</div>
+          <p class="small-note">Video link: <strong>https://youtu.be/we7ZYHYXOX8</strong></p>
+        </article>
+<article class="card">
+          <span class="tag">Lab 4 · Navigation</span><h3>Application Navigation</h3>
+          <p>Used Korean Quest to practise this topic.</p>
+          <div class="screenshot-gallery">
+            <figure><img src="images/project1-korean-profile.webp" alt="Korean Quest learner profile screen"><figcaption>Figure 1: Korean Quest Profile Screen</figcaption></figure>
+          </div>
+          <div class="video-wrap">
+  <iframe src="https://www.youtube.com/embed/LQ_m7ZBNX7A"
+    title="Lab 4 Video" allowfullscreen>
+  </iframe>
+</div>
+          <div class="reflection"><strong>Reflection</strong><br>I practised organising the application into different sections, such as Home, Learn, Rewards and Profile. The screenshots show how the user can move between learning content and other parts of the app.</div>
+          <p class="small-note">Video link: <strong>https://youtu.be/LQ_m7ZBNX7A</strong></p>
+        </article>
+<article class="card">
+          <span class="tag">Lab 5 · Room</span><h3>Room Database</h3>
+          <p>Continued developing Maths Quest by working with saved learning notes.</p>
+          <div class="screenshot-gallery">
+            <figure><img src="images/project2-maths-notes.webp" alt="Maths Quest notes screen showing saved mathematics notes"><figcaption>Figure 1: Maths Quest Saved Notes Screen</figcaption></figure>
+          </div>
+          <div class="video-wrap">
+  <iframe src="https://www.youtube.com/embed/ATSJGiw7Npo"
+    title="Lab 5 Video" allowfullscreen>
+  </iframe>
+</div>
+          <div class="reflection"><strong>Reflection</strong><br>Lab 5 continued the Maths Quest work that began in Project 1. I worked with local note storage so that learners could keep formulas and reminders in the application.</div>
+          <p class="small-note">Video link: <strong>https://youtu.be/ATSJGiw7Npo</strong></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" id="projects">
+      <div class="section-heading"><div class="eyebrow">Application development</div><h2>Projects</h2>
+        <p class="section-intro">The projects below show how I applied the concepts from the laboratory sessions to build two Android learning applications.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">Project 1 · Android Learning Application</span>
+          <h3>Maths Quest</h3>
+          <p><strong>Project overview:</strong> Maths Quest is a mathematics learning application designed to help students practise mathematics through an Android mobile interface. The initial project focused on the home screen, learning path and quiz experience for KSSM mathematics topics.</p>
+          <div class="screenshot-gallery">
+            <figure><img src="images/project2-maths-home.webp" alt="Maths Quest home screen with daily goal and learning options"><figcaption>Figure 1: Home Screen</figcaption></figure>
+            <figure><img src="images/project2-maths-learning-path.webp" alt="Maths Quest learning path showing Form 1 and Form 2 topics"><figcaption>Figure 2: Learning Path Screen</figcaption></figure>
+            <figure><img src="images/project2-maths-quiz-question.webp" alt="Maths Quest mathematics quiz question screen"><figcaption>Figure 3: Quiz Question Screen</figcaption></figure>
+          </div>
+
+          <div class="video-wrap"><iframe src="https://www.youtube.com/embed/KbVNSrZBLsA" title="Project 1 Video" allowfullscreen></iframe></div>
+          <div class="reflection"><strong>Lessons learned</strong><br>In Project 1, I applied the concepts from the earlier labs to build Maths Quest. I practised organising mathematics topics by school form, designing the learning path and presenting quiz questions. This helped me understand how the interface, learning content and quiz flow need to work together in an educational application.</div>
+          <div class="links"><a class="link-button" href="YOUR_PROJECT_1_GITHUB_REPOSITORY_URL" target="_blank" rel="noopener">Project 1 GitHub ↗</a></div>
+          <p class="small-note">YouTube VSR: https://youtube.com/shorts/KbVNSrZBLsA</p>
+        </article>
+        <article class="card">
+          <span class="tag">Project 2 · Extended Maths Quest</span>
+          <h3>Maths Quest</h3>
+          <p><strong>Project overview:</strong> Project 2 continued the development of Maths Quest from Project 1. I expanded the application with additional features, including saved mathematics notes, online question data and cloud-based functionality. The screenshots show the notes and quiz result interfaces.</p>
+          <div class="screenshot-gallery">
+            <figure><img src="images/project2-maths-notes.webp" alt="Maths Quest notes screen showing saved mathematics notes"><figcaption>Figure 1: Notes Screen</figcaption></figure>
+            <figure><img src="images/project2-maths-quiz-result.webp" alt="Maths Quest quiz result screen showing score"><figcaption>Figure 2: Quiz Result Screen</figcaption></figure>
+          </div>
+
+          <div class="video-wrap"><iframe src="https://www.youtube.com/embed/IJFdA7bWz8Y" title="Project 2 Video" allowfullscreen></iframe></div>
+          <div class="reflection"><strong>Lessons learned</strong><br>In Project 2, I continued improving Maths Quest by integrating features beyond the initial learning path and quiz screens. I worked with Room Database to save notes locally and used the MathCelebrity API for online mathematics questions. I also explored Firebase Firestore for cloud-based data and camera input for adding extra notes. This stage taught me to consider how local data, online services and device features can be combined and tested within one application.</div>
+          <div class="links"><a class="link-button" href="YOUR_PROJECT_2_GITHUB_REPOSITORY_URL" target="_blank" rel="noopener">Project 2 GitHub ↗</a></div>
+          <p class="small-note">YouTube VSR: https://youtube.com/shorts/IJFdA7bWz8Y</p>
+        </article>
+      </div>
+    </section>
+
+  <section class="container" id="reflection">
+  <div class="section-heading">
+    <div class="eyebrow">Looking back</div>
+    <h2>Reflection & Learning Journey</h2>
+  </div>
+
+  <div class="card">
+    <p>Throughout this course, I developed my Android application skills step by step. In Lab 1, I practised arranging interface elements to build an application screen. Lab 2 helped me understand how an application responds to user input and actions. In Lab 3, I worked with Material Design components to make the interface more consistent. Lab 4 introduced me to connecting screens through navigation, while Lab 5 helped me understand how Room can be used to store information locally.</p>
+    <p>I applied these skills in Project 1, Korean Quest, by creating screens for learning units, recap quizzes, rewards and the learner profile. Working on the daily goal and progress displays helped me understand how an application can present learning progress clearly. I also learned to organise related features into different screens instead of placing everything on one page.</p>
+    <p>In Project 2, Maths Quest, I developed a mathematics learning application with a home screen, a learning path for different forms, quizzes and saved notes. I gained experience using Room for local notes and integrating the MathCelebrity API for online mathematics questions. I also explored Firebase Firestore for cloud data and camera input for additional learning notes. Working with these features showed me that integration requires careful planning and testing, because a problem in one component can affect the overall application flow.</p>
+    <p>One important lesson from the projects was that building an application involves more than designing its appearance. I needed to think about how users move between screens, how information is stored and how each feature responds to user actions. When I faced errors or unfamiliar concepts, I learned to check the code, refer to documentation and test the application again after making changes.</p>
+    <p>Overall, the laboratory sessions and projects gave me practical experience with Kotlin, Jetpack Compose, navigation, local storage and application integration. I still need more practice, especially when combining several features in one project, but I am now more confident in understanding the development process and solving problems step by step.</p>
+  </div>
+</section>
+
+    <section class="container" id="resources">
+      <div class="section-heading"><div class="eyebrow">References</div><h2>Resources & Acknowledgements</h2></div>
+      <div class="card">
+        <ul class="resource-list">
+          <li>Android Developers documentation — Android and Jetpack Compose learning resources.</li>
+          <li>Jetpack Compose and Material 3 — UI development components.</li>
+          <li>Room Persistence Library — local database storage.</li>
+          <li>Firebase Firestore — cloud-hosted application data.</li>
+          <li>MathCelebrity API — online mathematics question data used in Maths Quest.</li>
+          <li>AI assistance was used to support drafting and development. All project details, links and final implementation should be checked by the student.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Nur Hannan Ammar Binti Marhalim</strong></p>
+    <p>Matric No. A210952 · Mobile Application Programming · 2026</p>
+  </footer>
+</body>
+</html>
